@@ -1,0 +1,42 @@
+{
+  "generated_at": "2026-03-01T23:35:15.941Z",
+  "bioregion": "colorado-river-basin",
+  "endpoints": {
+    "full": "/data/commons.json",
+    "water": "/api/water.json",
+    "air": "/api/air.json",
+    "climate": "/api/climate.json"
+  },
+  "source_status": [
+    {
+      "id": "usgs",
+      "name": "USGS Water Services",
+      "url": "https://waterservices.usgs.gov",
+      "ok": true
+    },
+    {
+      "id": "snotel",
+      "name": "NRCS SNOTEL",
+      "url": "https://wcc.sc.egov.usda.gov",
+      "ok": true
+    },
+    {
+      "id": "bor",
+      "name": "Bureau of Reclamation",
+      "url": "https://waterservices.usgs.gov",
+      "ok": true
+    },
+    {
+      "id": "airnow",
+      "name": "EPA AirNow",
+      "url": "https://www.airnowapi.org",
+      "ok": true
+    },
+    {
+      "id": "noaa",
+      "name": "NOAA / NWS",
+      "url": "https://api.weather.gov",
+      "ok": true
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "generated_at": "2026-03-01T23:35:15.941Z",
+  "air": {
+    "ok": true,
+    "source": "EPA AirNow",
+    "observations": [
+      {
+        "location": "Grand Junction, CO",
+        "latitude": 39.06,
+        "longitude": -108.55,
+        "aqi": null,
+        "category": "No data",
+        "fetched_at": "2026-03-01T23:35:12.372Z"
+      },
+      {
+        "location": "Moab, UT",
+        "latitude": 38.57,
+        "longitude": -109.55,
+        "aqi": null,
+        "category": "No data",
+        "fetched_at": "2026-03-01T23:35:12.372Z"
+      },
+      {
+        "location": "Page, AZ",
+        "latitude": 36.9,
+        "longitude": -111.48,
+        "aqi": null,
+        "category": "No data",
+        "fetched_at": "2026-03-01T23:35:12.372Z"
+      },
+      {
+        "location": "Grand Canyon Village, AZ",
+        "latitude": 36.06,
+        "longitude": -112.14,
+        "aqi": null,
+        "category": "No data",
+        "fetched_at": "2026-03-01T23:35:12.372Z"
+      },
+      {
+        "location": "Boulder City, NV",
+        "latitude": 36.01,
+        "longitude": -114.74,
+        "aqi": null,
+        "category": "No data",
+        "fetched_at": "2026-03-01T23:35:12.372Z"
+      },
+      {
+        "location": "Phoenix, AZ",
+        "latitude": 33.44,
+        "longitude": -112.07,
+        "aqi": null,
+        "category": "No data",
+        "fetched_at": "2026-03-01T23:35:12.372Z"
+      }
+    ],
+    "fetched_at": "2026-03-01T23:35:13.338Z"
+  }
+}

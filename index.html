@@ -5,34 +5,306 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Bioregional Knowledge Commons — Colorado River Basin</title>
   <style>
-    body { background: #0f1117; color: #e2e8f0; font-family: system-ui, sans-serif; max-width: 800px; margin: 0 auto; padding: 2rem; }
-    h1 { color: #8bbfff; font-size: 1.5rem; font-weight: 600; }
-    p { color: #94a3b8; line-height: 1.6; }
-    .status { display: inline-block; background: #1e293b; border: 1px solid #334155; border-radius: 4px; padding: 0.25rem 0.75rem; font-size: 0.85rem; color: #fbbf24; margin-bottom: 1.5rem; }
-    a { color: #7ccfb8; }
-    .sources { list-style: none; padding: 0; }
-    .sources li { border-left: 2px solid #1a4a6e; padding: 0.5rem 1rem; margin: 0.5rem 0; color: #94a3b8; }
-    .sources li strong { color: #e2e8f0; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #0a0f1a; color: #e2e8f0; font-family: system-ui, -apple-system, sans-serif; min-height: 100vh; }
+
+    header { border-bottom: 1px solid #1e293b; padding: 1.25rem 2rem; display: flex; align-items: center; justify-content: space-between; }
+    .header-left { display: flex; flex-direction: column; gap: 0.25rem; }
+    .bioregion-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.12em; color: #4a8c6f; }
+    h1 { font-size: 1.1rem; font-weight: 600; color: #e2e8f0; }
+    .header-right { display: flex; align-items: center; gap: 1.5rem; font-size: 0.8rem; color: #64748b; }
+    .live-dot { width: 7px; height: 7px; background: #4a8c6f; border-radius: 50%; display: inline-block; margin-right: 0.4rem; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
+
+    .pulse-bar { background: #0f1a2e; border-bottom: 1px solid #1e293b; padding: 0.6rem 2rem; display: flex; gap: 1rem; overflow-x: auto; flex-wrap: wrap; }
+    .signal-pill { display: inline-flex; align-items: center; gap: 0.4rem; background: #1e293b; border-radius: 999px; padding: 0.25rem 0.75rem; font-size: 0.72rem; white-space: nowrap; }
+    .signal-pill .dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+    .dot-normal { background: #4a8c6f; }
+    .dot-watch  { background: #f59e0b; }
+    .dot-alert  { background: #ef4444; }
+    .signal-label { color: #94a3b8; }
+    .signal-value { color: #e2e8f0; font-weight: 500; }
+
+    main { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1.5rem; padding: 1.5rem 2rem; max-width: 1400px; }
+    @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+
+    .card { background: #0f1a2e; border: 1px solid #1e293b; border-radius: 8px; overflow: hidden; }
+    .card-header { padding: 0.9rem 1.1rem; border-bottom: 1px solid #1e293b; display: flex; align-items: center; justify-content: space-between; }
+    .card-title { font-size: 0.8rem; font-weight: 600; color: #8bbfff; text-transform: uppercase; letter-spacing: 0.08em; }
+    .card-source { font-size: 0.65rem; color: #475569; }
+    .card-body { padding: 1rem 1.1rem; }
+
+    .gauge-row { display: flex; justify-content: space-between; align-items: center; padding: 0.45rem 0; border-bottom: 1px solid #162032; }
+    .gauge-row:last-child { border-bottom: none; }
+    .gauge-name { font-size: 0.75rem; color: #94a3b8; flex: 1; padding-right: 0.5rem; }
+    .gauge-value { font-size: 0.85rem; font-weight: 600; color: #e2e8f0; white-space: nowrap; }
+    .gauge-unit { font-size: 0.65rem; color: #475569; margin-left: 0.25rem; }
+
+    .basin-row { display: flex; align-items: center; gap: 0.75rem; padding: 0.5rem 0; border-bottom: 1px solid #162032; }
+    .basin-row:last-child { border-bottom: none; }
+    .basin-name { font-size: 0.75rem; color: #94a3b8; width: 120px; flex-shrink: 0; }
+    .basin-bar-bg { flex: 1; height: 6px; background: #1e293b; border-radius: 3px; }
+    .basin-bar { height: 6px; background: #8bbfff; border-radius: 3px; }
+    .basin-swe { font-size: 0.8rem; font-weight: 600; color: #e2e8f0; white-space: nowrap; }
+
+    .forecast-loc { margin-bottom: 0.75rem; padding-bottom: 0.75rem; border-bottom: 1px solid #162032; }
+    .forecast-loc:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+    .forecast-name { font-size: 0.7rem; color: #7ccfb8; font-weight: 600; margin-bottom: 0.3rem; }
+    .forecast-periods { display: flex; gap: 0.5rem; }
+    .forecast-period { flex: 1; background: #162032; border-radius: 4px; padding: 0.4rem; text-align: center; }
+    .period-name { font-size: 0.6rem; color: #475569; margin-bottom: 0.2rem; }
+    .period-temp { font-size: 0.8rem; font-weight: 600; color: #e2e8f0; }
+    .period-precip { font-size: 0.6rem; color: #7ccfb8; }
+    .period-desc { font-size: 0.6rem; color: #64748b; margin-top: 0.15rem; }
+
+    .pending { color: #475569; font-size: 0.75rem; font-style: italic; padding: 1rem 0; text-align: center; }
+    .pending a { color: #8bbfff; }
+
+    .query-section { grid-column: 1 / -1; background: #0f1a2e; border: 1px solid #1e293b; border-radius: 8px; padding: 1.25rem; }
+    .query-title { font-size: 0.8rem; font-weight: 600; color: #8bbfff; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.75rem; }
+    .query-endpoints { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .endpoint { background: #162032; border-radius: 4px; padding: 0.5rem 0.75rem; font-size: 0.75rem; }
+    .endpoint a { color: #7ccfb8; text-decoration: none; font-family: monospace; }
+    .endpoint a:hover { color: #a7f3d0; }
+    .endpoint-desc { color: #475569; font-size: 0.65rem; margin-top: 0.2rem; }
+
+    footer { border-top: 1px solid #1e293b; padding: 1rem 2rem; font-size: 0.72rem; color: #475569; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; }
+    footer a { color: #64748b; }
+    #last-updated { color: #475569; }
+    .loading { color: #475569; font-size: 0.75rem; }
   </style>
 </head>
 <body>
-  <p style="color:#4a8c6f; font-size:0.8rem; text-transform:uppercase; letter-spacing:0.1em;">Colorado River Basin</p>
-  <h1>Bioregional Knowledge Commons</h1>
-  <div class="status">⬤ Building</div>
-  <p>A queryable knowledge commons for the Colorado River Basin — open ecological data from five sources, structured for both human and machine consumption.</p>
-  <p>Data pipeline and query API in active development. Live data coming soon.</p>
-  <h2 style="color:#8bbfff; font-size:1rem; margin-top:2rem;">Data Sources</h2>
-  <ul class="sources">
-    <li><strong>USGS Water Services</strong> — streamflow at 15+ key gauges, Dotsero CO → Imperial Dam</li>
-    <li><strong>NRCS SNOTEL</strong> — snow water equivalent, HUC basins 14 + 15, % of median</li>
-    <li><strong>EPA AirNow</strong> — air quality index along the Colorado River corridor</li>
-    <li><strong>NOAA / NWS</strong> — precipitation forecast, drought monitor status</li>
-    <li><strong>Bureau of Reclamation</strong> — Lake Powell, Lake Mead, major storage facilities</li>
-  </ul>
-  <p style="margin-top:2rem; font-size:0.85rem;">
-    Built by <a href="https://techne.institute">Techne Institute / RegenHub</a> ·
+
+<header>
+  <div class="header-left">
+    <span class="bioregion-label">Colorado River Basin</span>
+    <h1>Bioregional Knowledge Commons</h1>
+  </div>
+  <div class="header-right">
+    <span><span class="live-dot"></span>Live data</span>
+    <span id="last-updated">Loading...</span>
+  </div>
+</header>
+
+<div class="pulse-bar" id="pulse-bar">
+  <span class="loading">Loading ecological signals...</span>
+</div>
+
+<main>
+  <!-- Streamflow -->
+  <div class="card">
+    <div class="card-header">
+      <span class="card-title">Stream Gauges</span>
+      <span class="card-source">USGS Water Services</span>
+    </div>
+    <div class="card-body" id="gauges-body">
+      <span class="loading">Loading...</span>
+    </div>
+  </div>
+
+  <!-- Snowpack -->
+  <div class="card">
+    <div class="card-header">
+      <span class="card-title">Snowpack</span>
+      <span class="card-source">NRCS SNOTEL</span>
+    </div>
+    <div class="card-body" id="snowpack-body">
+      <span class="loading">Loading...</span>
+    </div>
+  </div>
+
+  <!-- Forecasts -->
+  <div class="card">
+    <div class="card-header">
+      <span class="card-title">Weather Forecasts</span>
+      <span class="card-source">NOAA / NWS</span>
+    </div>
+    <div class="card-body" id="climate-body">
+      <span class="loading">Loading...</span>
+    </div>
+  </div>
+
+  <!-- Air Quality -->
+  <div class="card">
+    <div class="card-header">
+      <span class="card-title">Air Quality</span>
+      <span class="card-source">EPA AirNow</span>
+    </div>
+    <div class="card-body" id="air-body">
+      <span class="pending">AQI integration active — data populating on next cron cycle. <a href="https://www.airnowapi.org">EPA AirNow</a></span>
+    </div>
+  </div>
+
+  <!-- Reservoirs -->
+  <div class="card">
+    <div class="card-header">
+      <span class="card-title">Reservoir Storage</span>
+      <span class="card-source">Bureau of Reclamation</span>
+    </div>
+    <div class="card-body" id="reservoirs-body">
+      <span class="loading">Loading...</span>
+    </div>
+  </div>
+
+  <!-- About -->
+  <div class="card">
+    <div class="card-header">
+      <span class="card-title">About this Commons</span>
+      <span class="card-source">v1.0</span>
+    </div>
+    <div class="card-body">
+      <p style="font-size:0.75rem;color:#94a3b8;line-height:1.6;margin-bottom:0.75rem;">
+        A queryable knowledge commons for the Colorado River Basin. Open ecological data from five public sources, updated twice daily, structured for human and machine consumption.
+      </p>
+      <p style="font-size:0.75rem;color:#94a3b8;line-height:1.6;">
+        Built as part of the <a href="https://co-op.us/app/workcraft" style="color:#8bbfff;">Bioregional Workcraft</a> initiative — the sensing layer that makes swarm coordination possible.
+        <a href="https://github.com/nou-techne/bioregional-knowledge-commons" style="color:#8bbfff;">GitHub →</a>
+      </p>
+    </div>
+  </div>
+
+  <!-- Query API -->
+  <div class="query-section">
+    <div class="query-title">Query API — Machine-Readable Endpoints</div>
+    <div class="query-endpoints">
+      <div class="endpoint">
+        <a href="/data/commons.json">data/commons.json</a>
+        <div class="endpoint-desc">Full commons — all sources</div>
+      </div>
+      <div class="endpoint">
+        <a href="/api/water.json">api/water.json</a>
+        <div class="endpoint-desc">Streams + snowpack + reservoirs</div>
+      </div>
+      <div class="endpoint">
+        <a href="/api/air.json">api/air.json</a>
+        <div class="endpoint-desc">Air quality index by location</div>
+      </div>
+      <div class="endpoint">
+        <a href="/api/climate.json">api/climate.json</a>
+        <div class="endpoint-desc">Weather forecasts by location</div>
+      </div>
+      <div class="endpoint">
+        <a href="/api/query.json">api/query.json</a>
+        <div class="endpoint-desc">Query index + source status</div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <span>Built by <a href="https://techne.institute">Techne Institute / RegenHub</a> · Boulder, Colorado ·
     <a href="https://github.com/nou-techne/bioregional-knowledge-commons">GitHub</a> ·
     <a href="https://github.com/nou-techne/nou-techne/blob/main/docs/bounties/bioregional-knowledge-commons-spec.md">Spec</a>
-  </p>
+  </span>
+  <span>Data refreshed twice daily via GitHub Actions</span>
+</footer>
+
+<script>
+async function load() {
+  try {
+    const res = await fetch('/data/commons.json')
+    const d = await res.json()
+
+    // Last updated
+    const dt = new Date(d.generated_at)
+    document.getElementById('last-updated').textContent =
+      'Updated ' + dt.toLocaleString('en-US', { month:'short', day:'numeric', hour:'2-digit', minute:'2-digit', timeZoneName:'short' })
+
+    // Pulse bar
+    const gauges = d.water?.streams?.gauges ?? []
+    const basins = d.water?.snowpack?.basin_summary ?? []
+    const reservoirs = d.water?.reservoirs?.reservoirs ?? []
+    const signals = []
+
+    const leesFerry = gauges.find(g => g.site_id === '09380000')
+    if (leesFerry?.streamflow_cfs) {
+      const cfs = leesFerry.streamflow_cfs.value.toLocaleString()
+      signals.push({ label: 'Lees Ferry', value: cfs + ' cfs', cls: 'dot-normal' })
+    }
+    const upperCO = basins.find(b => b.basin === 'Upper Colorado')
+    if (upperCO) {
+      const pct = Math.round(upperCO.avg_swe_in)
+      signals.push({ label: 'Upper CO Snowpack', value: upperCO.avg_swe_in + '" SWE', cls: pct < 6 ? 'dot-alert' : 'dot-normal' })
+    }
+    const powell = reservoirs.find(r => r.name?.includes('Powell'))
+    if (powell?.pct_capacity) {
+      signals.push({ label: 'Lake Powell', value: powell.pct_capacity + '% capacity', cls: powell.pct_capacity < 40 ? 'dot-alert' : powell.pct_capacity < 60 ? 'dot-watch' : 'dot-normal' })
+    }
+
+    const bar = document.getElementById('pulse-bar')
+    if (signals.length) {
+      bar.innerHTML = signals.map(s =>
+        `<div class="signal-pill"><div class="dot ${s.cls}"></div><span class="signal-label">${s.label}</span><span class="signal-value">${s.value}</span></div>`
+      ).join('')
+    } else {
+      bar.innerHTML = '<span class="loading">Signals loading...</span>'
+    }
+
+    // Stream gauges
+    const gaugesEl = document.getElementById('gauges-body')
+    if (gauges.length) {
+      gaugesEl.innerHTML = gauges.slice(0, 8).map(g => {
+        const cfs = g.streamflow_cfs?.value
+        const name = g.name?.replace(/,.*$/, '').replace('Colorado River ', 'CR ').replace('Green River ', 'GR ').substring(0, 36)
+        return `<div class="gauge-row">
+          <span class="gauge-name">${name}</span>
+          <span class="gauge-value">${cfs ? cfs.toLocaleString() : '—'}<span class="gauge-unit">cfs</span></span>
+        </div>`
+      }).join('')
+    }
+
+    // Snowpack
+    const snowEl = document.getElementById('snowpack-body')
+    if (basins.length) {
+      const maxSwe = Math.max(...basins.map(b => b.avg_swe_in))
+      snowEl.innerHTML = basins.map(b => {
+        const pct = Math.round((b.avg_swe_in / Math.max(maxSwe, 15)) * 100)
+        return `<div class="basin-row">
+          <span class="basin-name">${b.basin}</span>
+          <div class="basin-bar-bg"><div class="basin-bar" style="width:${pct}%"></div></div>
+          <span class="basin-swe">${b.avg_swe_in}"</span>
+        </div>`
+      }).join('')
+      snowEl.innerHTML += `<p style="font-size:0.65rem;color:#475569;margin-top:0.75rem;">${d.water.snowpack.stations?.length ?? 0} SNOTEL stations · Snow Water Equivalent (inches)</p>`
+    }
+
+    // Reservoirs
+    const resEl = document.getElementById('reservoirs-body')
+    const validRes = reservoirs.filter(r => r.pct_capacity !== null)
+    if (validRes.length) {
+      resEl.innerHTML = validRes.map(r => `<div class="gauge-row">
+        <span class="gauge-name">${r.name?.replace('(', '').replace(')', '').substring(0,30)}</span>
+        <span class="gauge-value">${r.pct_capacity}<span class="gauge-unit">% capacity</span></span>
+      </div>`).join('')
+    } else {
+      resEl.innerHTML = '<span class="pending">Reservoir storage data refreshing via BOR API</span>'
+    }
+
+    // Climate
+    const climateEl = document.getElementById('climate-body')
+    const forecasts = (d.climate?.forecasts ?? []).filter(f => f.periods?.length)
+    if (forecasts.length) {
+      climateEl.innerHTML = forecasts.slice(0, 3).map(f => `
+        <div class="forecast-loc">
+          <div class="forecast-name">${f.name}</div>
+          <div class="forecast-periods">
+            ${f.periods.slice(0,2).map(p => `<div class="forecast-period">
+              <div class="period-name">${p.name}</div>
+              <div class="period-temp">${p.temperature_f}°F</div>
+              ${p.precip_chance_pct ? `<div class="period-precip">${p.precip_chance_pct}% precip</div>` : ''}
+              <div class="period-desc">${p.short_forecast?.substring(0,20)}</div>
+            </div>`).join('')}
+          </div>
+        </div>`).join('')
+    }
+
+  } catch(err) {
+    console.error('Failed to load commons data:', err)
+  }
+}
+
+load()
+</script>
 </body>
 </html>

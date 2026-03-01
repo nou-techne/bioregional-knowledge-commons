@@ -1,0 +1,8 @@
+{
+  "name": "bioregional-knowledge-commons",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "fetch": "node scripts/fetch.js"
+  }
+}

@@ -1,0 +1,278 @@
+{
+  "generated_at": "2026-03-01T23:35:15.941Z",
+  "water": {
+    "streams": {
+      "ok": true,
+      "source": "USGS Water Services",
+      "gauges": [
+        {
+          "site_id": "09085000",
+          "name": "Colorado River at Glenwood Springs, CO",
+          "latitude": 39.54666667,
+          "longitude": -107.33083333,
+          "streamflow_cfs": {
+            "value": 337,
+            "fetched_at": "2026-03-01T15:45:00.000-07:00",
+            "quality": "P"
+          },
+          "gage_height_ft": {
+            "value": 1.44,
+            "fetched_at": "2026-03-01T15:45:00.000-07:00",
+            "quality": "P"
+          }
+        },
+        {
+          "site_id": "09095500",
+          "name": "Colorado River near Cameo, CO",
+          "latitude": 39.2391463,
+          "longitude": -108.2661946,
+          "streamflow_cfs": {
+            "value": 1240,
+            "fetched_at": "2026-03-01T16:15:00.000-07:00",
+            "quality": "P"
+          },
+          "gage_height_ft": {
+            "value": 3.31,
+            "fetched_at": "2026-03-01T16:15:00.000-07:00",
+            "quality": "P"
+          }
+        },
+        {
+          "site_id": "09163500",
+          "name": "Colorado River near Colorado-Utah state line",
+          "latitude": 39.1327434,
+          "longitude": -109.02707585,
+          "streamflow_cfs": {
+            "value": 2150,
+            "fetched_at": "2026-03-01T15:45:00.000-07:00",
+            "quality": "P"
+          },
+          "gage_height_ft": {
+            "value": 2.94,
+            "fetched_at": "2026-03-01T15:45:00.000-07:00",
+            "quality": "P"
+          }
+        },
+        {
+          "site_id": "09180500",
+          "name": "Colorado River near Moab, UT",
+          "latitude": 38.81054095,
+          "longitude": -109.2934493,
+          "streamflow_cfs": {
+            "value": 2210,
+            "fetched_at": "2026-03-01T16:00:00.000-07:00",
+            "quality": "P"
+          },
+          "gage_height_ft": {
+            "value": 2.14,
+            "fetched_at": "2026-03-01T16:00:00.000-07:00",
+            "quality": "P"
+          }
+        },
+        {
+          "site_id": "09315000",
+          "name": "Green River at Green River, UT",
+          "latitude": 38.98886944,
+          "longitude": -110.15035556,
+          "streamflow_cfs": {
+            "value": 1810,
+            "fetched_at": "2026-03-01T16:15:00.000-07:00",
+            "quality": "P"
+          },
+          "gage_height_ft": {
+            "value": 6.02,
+            "fetched_at": "2026-03-01T16:15:00.000-07:00",
+            "quality": "P"
+          }
+        },
+        {
+          "site_id": "09380000",
+          "name": "Colorado River at Lees Ferry, AZ",
+          "latitude": 36.86433333,
+          "longitude": -111.58787222,
+          "streamflow_cfs": {
+            "value": 8520,
+            "fetched_at": "2026-03-01T16:00:00.000-07:00",
+            "quality": "P"
+          },
+          "gage_height_ft": {
+            "value": 8.22,
+            "fetched_at": "2026-03-01T16:00:00.000-07:00",
+            "quality": "P"
+          }
+        },
+        {
+          "site_id": "09404200",
+          "name": "Colorado River below Diamond Creek, AZ",
+          "latitude": 35.7735994,
+          "longitude": -113.363544,
+          "streamflow_cfs": {
+            "value": 10600,
+            "fetched_at": "2026-03-01T15:30:00.000-07:00",
+            "quality": "P"
+          },
+          "gage_height_ft": {
+            "value": 48.33,
+            "fetched_at": "2026-03-01T15:30:00.000-07:00",
+            "quality": "P"
+          }
+        },
+        {
+          "site_id": "09421500",
+          "name": "Colorado River below Hoover Dam, NV-AZ",
+          "latitude": 36.01525847,
+          "longitude": -114.7385936,
+          "gage_height_ft": {
+            "value": 43.72,
+            "fetched_at": "2026-03-01T15:25:00.000-08:00",
+            "quality": "P"
+          }
+        }
+      ],
+      "fetched_at": "2026-03-01T23:35:12.722Z"
+    },
+    "snowpack": {
+      "ok": true,
+      "source": "NRCS SNOTEL",
+      "stations": [
+        {
+          "station_id": "1042",
+          "name": "Willow Creek Pass",
+          "basin": "Upper Colorado",
+          "snow_water_equivalent_in": 8.3,
+          "snow_depth_in": 34,
+          "accumulated_precip_in": 9.6,
+          "date": "2026-03-01",
+          "fetched_at": "2026-03-01T23:35:12.368Z"
+        },
+        {
+          "station_id": "669",
+          "name": "Rabbit Ears",
+          "basin": "Upper Colorado",
+          "snow_water_equivalent_in": 10.3,
+          "snow_depth_in": 34,
+          "accumulated_precip_in": 14,
+          "date": "2026-03-01",
+          "fetched_at": "2026-03-01T23:35:12.368Z"
+        },
+        {
+          "station_id": "542",
+          "name": "Grizzly Peak",
+          "basin": "Upper Colorado",
+          "snow_water_equivalent_in": 7.3,
+          "snow_depth_in": 30,
+          "accumulated_precip_in": 8.6,
+          "date": "2026-03-01",
+          "fetched_at": "2026-03-01T23:35:12.368Z"
+        },
+        {
+          "station_id": "622",
+          "name": "Niwot",
+          "basin": "South Platte",
+          "snow_water_equivalent_in": 6.2,
+          "snow_depth_in": 23,
+          "accumulated_precip_in": 13.3,
+          "date": "2026-03-01",
+          "fetched_at": "2026-03-01T23:35:12.368Z"
+        },
+        {
+          "station_id": "838",
+          "name": "Schofield Pass",
+          "basin": "Upper Colorado",
+          "snow_water_equivalent_in": 8.2,
+          "snow_depth_in": 32,
+          "accumulated_precip_in": 12.8,
+          "date": "2026-03-01",
+          "fetched_at": "2026-03-01T23:35:12.368Z"
+        },
+        {
+          "station_id": "505",
+          "name": "Gallagher Meadows",
+          "basin": "San Juan",
+          "snow_water_equivalent_in": 8.5,
+          "snow_depth_in": 35,
+          "accumulated_precip_in": 9.4,
+          "date": "2026-03-01",
+          "fetched_at": "2026-03-01T23:35:12.368Z"
+        },
+        {
+          "station_id": "586",
+          "name": "Idarado",
+          "basin": "San Juan",
+          "snow_water_equivalent_in": 8.1,
+          "snow_depth_in": 31,
+          "accumulated_precip_in": 11.6,
+          "date": "2026-03-01",
+          "fetched_at": "2026-03-01T23:35:12.368Z"
+        },
+        {
+          "station_id": "485",
+          "name": "Fremont Pass",
+          "basin": "Upper Colorado",
+          "snow_water_equivalent_in": 6.3,
+          "snow_depth_in": 29,
+          "accumulated_precip_in": 7.7,
+          "date": "2026-03-01",
+          "fetched_at": "2026-03-01T23:35:12.368Z"
+        }
+      ],
+      "basin_summary": [
+        {
+          "basin": "Upper Colorado",
+          "avg_swe_in": 8.1,
+          "station_count": 5
+        },
+        {
+          "basin": "South Platte",
+          "avg_swe_in": 6.2,
+          "station_count": 1
+        },
+        {
+          "basin": "San Juan",
+          "avg_swe_in": 8.3,
+          "station_count": 2
+        }
+      ],
+      "fetched_at": "2026-03-01T23:35:12.368Z"
+    },
+    "reservoirs": {
+      "ok": true,
+      "source": "Bureau of Reclamation / USGS",
+      "reservoirs": [
+        {
+          "name": "Lake Powell (Glen Canyon Dam)",
+          "usgs_site": "09380000",
+          "storage_kaf": null,
+          "capacity_kaf": 26215,
+          "pct_capacity": null,
+          "fetched_at": "2026-03-01T23:35:12.745Z"
+        },
+        {
+          "name": "Lake Mead (Hoover Dam)",
+          "usgs_site": "09421500",
+          "storage_kaf": null,
+          "capacity_kaf": 26120,
+          "pct_capacity": null,
+          "fetched_at": "2026-03-01T23:35:12.836Z"
+        },
+        {
+          "name": "Blue Mesa Reservoir, CO",
+          "usgs_site": "09095500",
+          "storage_kaf": null,
+          "capacity_kaf": 940,
+          "pct_capacity": null,
+          "fetched_at": "2026-03-01T23:35:12.928Z"
+        },
+        {
+          "name": "Flaming Gorge Reservoir, UT",
+          "usgs_site": "09180500",
+          "storage_kaf": null,
+          "capacity_kaf": 3788,
+          "pct_capacity": null,
+          "fetched_at": "2026-03-01T23:35:13.020Z"
+        }
+      ],
+      "fetched_at": "2026-03-01T23:35:13.020Z"
+    }
+  }
+}

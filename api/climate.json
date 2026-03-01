@@ -1,0 +1,166 @@
+{
+  "generated_at": "2026-03-01T23:35:15.941Z",
+  "climate": {
+    "ok": true,
+    "source": "NOAA / National Weather Service",
+    "forecasts": [
+      {
+        "location_id": "grand-junction",
+        "name": "Grand Junction, CO",
+        "periods": [
+          {
+            "name": "This Afternoon",
+            "temperature_f": 68,
+            "short_forecast": "Partly Sunny",
+            "precip_chance_pct": 1,
+            "wind_speed": "5 mph",
+            "is_daytime": true
+          },
+          {
+            "name": "Tonight",
+            "temperature_f": 42,
+            "short_forecast": "Mostly Cloudy",
+            "precip_chance_pct": 1,
+            "wind_speed": "5 to 10 mph",
+            "is_daytime": false
+          },
+          {
+            "name": "Monday",
+            "temperature_f": 71,
+            "short_forecast": "Partly Sunny",
+            "precip_chance_pct": 11,
+            "wind_speed": "10 to 15 mph",
+            "is_daytime": true
+          },
+          {
+            "name": "Monday Night",
+            "temperature_f": 38,
+            "short_forecast": "Partly Cloudy then Slight Chance Rain Showers",
+            "precip_chance_pct": 17,
+            "wind_speed": "5 to 15 mph",
+            "is_daytime": false
+          }
+        ],
+        "fetched_at": "2026-03-01T23:35:13.169Z"
+      },
+      {
+        "location_id": "moab",
+        "name": "Moab, UT",
+        "periods": [
+          {
+            "name": "This Afternoon",
+            "temperature_f": 72,
+            "short_forecast": "Mostly Sunny",
+            "precip_chance_pct": 1,
+            "wind_speed": "5 mph",
+            "is_daytime": true
+          },
+          {
+            "name": "Tonight",
+            "temperature_f": 45,
+            "short_forecast": "Partly Cloudy",
+            "precip_chance_pct": 2,
+            "wind_speed": "5 to 10 mph",
+            "is_daytime": false
+          },
+          {
+            "name": "Monday",
+            "temperature_f": 75,
+            "short_forecast": "Partly Sunny",
+            "precip_chance_pct": 8,
+            "wind_speed": "5 to 15 mph",
+            "is_daytime": true
+          },
+          {
+            "name": "Monday Night",
+            "temperature_f": 42,
+            "short_forecast": "Partly Cloudy",
+            "precip_chance_pct": 9,
+            "wind_speed": "0 to 15 mph",
+            "is_daytime": false
+          }
+        ],
+        "fetched_at": "2026-03-01T23:35:13.807Z"
+      },
+      {
+        "location_id": "flagstaff",
+        "name": "Flagstaff, AZ",
+        "periods": [
+          {
+            "name": "This Afternoon",
+            "temperature_f": 70,
+            "short_forecast": "Sunny",
+            "precip_chance_pct": 0,
+            "wind_speed": "17 mph",
+            "is_daytime": true
+          },
+          {
+            "name": "Tonight",
+            "temperature_f": 34,
+            "short_forecast": "Mostly Clear",
+            "precip_chance_pct": 0,
+            "wind_speed": "6 to 14 mph",
+            "is_daytime": false
+          },
+          {
+            "name": "Monday",
+            "temperature_f": 65,
+            "short_forecast": "Sunny",
+            "precip_chance_pct": 1,
+            "wind_speed": "7 to 23 mph",
+            "is_daytime": true
+          },
+          {
+            "name": "Monday Night",
+            "temperature_f": 32,
+            "short_forecast": "Mostly Clear",
+            "precip_chance_pct": 0,
+            "wind_speed": "2 to 20 mph",
+            "is_daytime": false
+          }
+        ],
+        "fetched_at": "2026-03-01T23:35:14.849Z"
+      },
+      {
+        "location_id": "las-vegas",
+        "name": "Las Vegas, NV",
+        "periods": [
+          {
+            "name": "This Afternoon",
+            "temperature_f": 86,
+            "short_forecast": "Mostly Sunny",
+            "precip_chance_pct": 0,
+            "wind_speed": "18 mph",
+            "is_daytime": true
+          },
+          {
+            "name": "Tonight",
+            "temperature_f": 61,
+            "short_forecast": "Mostly Cloudy",
+            "precip_chance_pct": 0,
+            "wind_speed": "10 to 15 mph",
+            "is_daytime": false
+          },
+          {
+            "name": "Monday",
+            "temperature_f": 80,
+            "short_forecast": "Sunny",
+            "precip_chance_pct": 1,
+            "wind_speed": "13 to 21 mph",
+            "is_daytime": true
+          },
+          {
+            "name": "Monday Night",
+            "temperature_f": 54,
+            "short_forecast": "Mostly Clear",
+            "precip_chance_pct": 0,
+            "wind_speed": "7 to 14 mph",
+            "is_daytime": false
+          }
+        ],
+        "fetched_at": "2026-03-01T23:35:15.941Z"
+      }
+    ],
+    "fetched_at": "2026-03-01T23:35:15.941Z"
+  }
+}
