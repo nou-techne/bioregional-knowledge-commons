@@ -4,74 +4,253 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Bioregional Knowledge Commons — Colorado River Basin</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant:wght@400;600;700&family=Source+Serif+4:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    body { background: #0a0f1a; color: #e2e8f0; font-family: system-ui, -apple-system, sans-serif; min-height: 100vh; }
 
-    header { border-bottom: 1px solid #1e293b; padding: 1.25rem 2rem; display: flex; align-items: center; justify-content: space-between; }
-    .header-left { display: flex; flex-direction: column; gap: 0.25rem; }
-    .bioregion-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.12em; color: #4a8c6f; }
-    h1 { font-size: 1.1rem; font-weight: 600; color: #e2e8f0; }
-    .header-right { display: flex; align-items: center; gap: 1.5rem; font-size: 0.8rem; color: #64748b; }
-    .live-dot { width: 7px; height: 7px; background: #4a8c6f; border-radius: 50%; display: inline-block; margin-right: 0.4rem; animation: pulse 2s infinite; }
-    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
+    :root {
+      --bg: #0a0a0a;
+      --surface: #141414;
+      --surface2: #1a1a1a;
+      --border: #2a2a2a;
+      --border2: #333333;
+      --text: #c8c2ba;
+      --text-bright: #ece6de;
+      --muted: #777777;
+      --faint: #444444;
+      --primary: #c4956a;
+      --primary-dim: #8a6545;
+      --primary-glow: rgba(196, 149, 106, 0.08);
+      --green: #8aba8a;
+      --red: #c47070;
+      --blue: #7a9ab5;
+      --amber: #c4956a;
+      --sage: #4a6a4a;
+      --sage-light: #8aba8a;
+      --font-display: 'Cormorant', serif;
+      --font-body: 'Source Serif 4', serif;
+      --font-mono: 'IBM Plex Mono', monospace;
+    }
 
-    .pulse-bar { background: #0f1a2e; border-bottom: 1px solid #1e293b; padding: 0.6rem 2rem; display: flex; gap: 1rem; overflow-x: auto; flex-wrap: wrap; }
-    .signal-pill { display: inline-flex; align-items: center; gap: 0.4rem; background: #1e293b; border-radius: 999px; padding: 0.25rem 0.75rem; font-size: 0.72rem; white-space: nowrap; }
-    .signal-pill .dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
-    .dot-normal { background: #4a8c6f; }
-    .dot-watch  { background: #f59e0b; }
-    .dot-alert  { background: #ef4444; }
-    .signal-label { color: #94a3b8; }
-    .signal-value { color: #e2e8f0; font-weight: 500; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 14px;
+      min-height: 100vh;
+    }
 
-    main { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1.5rem; padding: 1.5rem 2rem; max-width: 1400px; }
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { color: var(--text-bright); }
+
+    /* Header */
+    header {
+      border-bottom: 1px solid var(--border);
+      padding: 1.25rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .header-left { display: flex; flex-direction: column; gap: 0.2rem; }
+    .bioregion-label {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--primary);
+    }
+    h1 {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: var(--text-bright);
+      letter-spacing: -0.01em;
+    }
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--muted);
+    }
+    .live-indicator { display: flex; align-items: center; gap: 0.4rem; }
+    .live-dot {
+      width: 6px; height: 6px;
+      background: var(--green);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+    /* Pulse bar */
+    .pulse-bar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0.6rem 2rem;
+      display: flex;
+      gap: 0.75rem;
+      overflow-x: auto;
+      flex-wrap: wrap;
+    }
+    .signal-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.2rem 0.75rem;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      white-space: nowrap;
+    }
+    .signal-pill .dot { width: 5px; height: 5px; border-radius: 50%; flex-shrink: 0; }
+    .dot-normal { background: var(--green); }
+    .dot-watch  { background: var(--amber); }
+    .dot-alert  { background: var(--red); }
+    .signal-label { color: var(--muted); }
+    .signal-value { color: var(--text-bright); font-weight: 500; }
+
+    /* Grid */
+    main {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 1.25rem;
+      padding: 1.5rem 2rem;
+      max-width: 1400px;
+    }
     @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
 
-    .card { background: #0f1a2e; border: 1px solid #1e293b; border-radius: 8px; overflow: hidden; }
-    .card-header { padding: 0.9rem 1.1rem; border-bottom: 1px solid #1e293b; display: flex; align-items: center; justify-content: space-between; }
-    .card-title { font-size: 0.8rem; font-weight: 600; color: #8bbfff; text-transform: uppercase; letter-spacing: 0.08em; }
-    .card-source { font-size: 0.65rem; color: #475569; }
-    .card-body { padding: 1rem 1.1rem; }
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .card-header {
+      padding: 0.8rem 1rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .card-title {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 500;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+    .card-source {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      color: var(--faint);
+    }
+    .card-body { padding: 0.9rem 1rem; }
 
-    .gauge-row { display: flex; justify-content: space-between; align-items: center; padding: 0.45rem 0; border-bottom: 1px solid #162032; }
+    /* Gauge rows */
+    .gauge-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 0.4rem 0;
+      border-bottom: 1px solid var(--border);
+    }
     .gauge-row:last-child { border-bottom: none; }
-    .gauge-name { font-size: 0.75rem; color: #94a3b8; flex: 1; padding-right: 0.5rem; }
-    .gauge-value { font-size: 0.85rem; font-weight: 600; color: #e2e8f0; white-space: nowrap; }
-    .gauge-unit { font-size: 0.65rem; color: #475569; margin-left: 0.25rem; }
+    .gauge-name { font-size: 0.75rem; color: var(--muted); flex: 1; padding-right: 0.5rem; }
+    .gauge-value { font-family: var(--font-mono); font-size: 0.82rem; font-weight: 500; color: var(--text-bright); white-space: nowrap; }
+    .gauge-unit { font-size: 0.6rem; color: var(--faint); margin-left: 0.2rem; }
 
-    .basin-row { display: flex; align-items: center; gap: 0.75rem; padding: 0.5rem 0; border-bottom: 1px solid #162032; }
+    /* Snowpack bars */
+    .basin-row {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.45rem 0;
+      border-bottom: 1px solid var(--border);
+    }
     .basin-row:last-child { border-bottom: none; }
-    .basin-name { font-size: 0.75rem; color: #94a3b8; width: 120px; flex-shrink: 0; }
-    .basin-bar-bg { flex: 1; height: 6px; background: #1e293b; border-radius: 3px; }
-    .basin-bar { height: 6px; background: #8bbfff; border-radius: 3px; }
-    .basin-swe { font-size: 0.8rem; font-weight: 600; color: #e2e8f0; white-space: nowrap; }
+    .basin-name { font-size: 0.72rem; color: var(--muted); width: 110px; flex-shrink: 0; }
+    .basin-bar-bg { flex: 1; height: 5px; background: var(--surface2); border-radius: 3px; }
+    .basin-bar { height: 5px; background: var(--blue); border-radius: 3px; transition: width 0.4s ease; }
+    .basin-swe { font-family: var(--font-mono); font-size: 0.78rem; font-weight: 500; color: var(--text-bright); white-space: nowrap; }
 
-    .forecast-loc { margin-bottom: 0.75rem; padding-bottom: 0.75rem; border-bottom: 1px solid #162032; }
+    /* Forecast */
+    .forecast-loc {
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border);
+    }
     .forecast-loc:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
-    .forecast-name { font-size: 0.7rem; color: #7ccfb8; font-weight: 600; margin-bottom: 0.3rem; }
+    .forecast-name { font-size: 0.7rem; color: var(--primary); font-weight: 600; margin-bottom: 0.35rem; font-family: var(--font-mono); }
     .forecast-periods { display: flex; gap: 0.5rem; }
-    .forecast-period { flex: 1; background: #162032; border-radius: 4px; padding: 0.4rem; text-align: center; }
-    .period-name { font-size: 0.6rem; color: #475569; margin-bottom: 0.2rem; }
-    .period-temp { font-size: 0.8rem; font-weight: 600; color: #e2e8f0; }
-    .period-precip { font-size: 0.6rem; color: #7ccfb8; }
-    .period-desc { font-size: 0.6rem; color: #64748b; margin-top: 0.15rem; }
+    .forecast-period {
+      flex: 1;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 0.4rem;
+      text-align: center;
+    }
+    .period-name { font-family: var(--font-mono); font-size: 0.58rem; color: var(--faint); margin-bottom: 0.2rem; }
+    .period-temp { font-family: var(--font-mono); font-size: 0.82rem; font-weight: 500; color: var(--text-bright); }
+    .period-precip { font-family: var(--font-mono); font-size: 0.6rem; color: var(--blue); }
+    .period-desc { font-size: 0.6rem; color: var(--muted); margin-top: 0.15rem; line-height: 1.3; }
 
-    .pending { color: #475569; font-size: 0.75rem; font-style: italic; padding: 1rem 0; text-align: center; }
-    .pending a { color: #8bbfff; }
+    /* Pending / empty states */
+    .pending { color: var(--faint); font-size: 0.72rem; font-style: italic; padding: 1rem 0; text-align: center; font-family: var(--font-body); }
+    .loading { color: var(--faint); font-size: 0.72rem; font-family: var(--font-mono); }
 
-    .query-section { grid-column: 1 / -1; background: #0f1a2e; border: 1px solid #1e293b; border-radius: 8px; padding: 1.25rem; }
-    .query-title { font-size: 0.8rem; font-weight: 600; color: #8bbfff; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.75rem; }
-    .query-endpoints { display: flex; gap: 1rem; flex-wrap: wrap; }
-    .endpoint { background: #162032; border-radius: 4px; padding: 0.5rem 0.75rem; font-size: 0.75rem; }
-    .endpoint a { color: #7ccfb8; text-decoration: none; font-family: monospace; }
-    .endpoint a:hover { color: #a7f3d0; }
-    .endpoint-desc { color: #475569; font-size: 0.65rem; margin-top: 0.2rem; }
+    /* About card */
+    .about-text { font-size: 0.78rem; color: var(--muted); line-height: 1.7; margin-bottom: 0.6rem; }
+    .about-text:last-child { margin-bottom: 0; }
 
-    footer { border-top: 1px solid #1e293b; padding: 1rem 2rem; font-size: 0.72rem; color: #475569; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; }
-    footer a { color: #64748b; }
-    #last-updated { color: #475569; }
-    .loading { color: #475569; font-size: 0.75rem; }
+    /* Query API */
+    .query-section {
+      grid-column: 1 / -1;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1.1rem 1.25rem;
+    }
+    .query-title {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 500;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 0.75rem;
+    }
+    .query-endpoints { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+    .endpoint {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 0.5rem 0.75rem;
+    }
+    .endpoint a { font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-bright); }
+    .endpoint a:hover { color: var(--primary); }
+    .endpoint-desc { font-family: var(--font-body); color: var(--muted); font-size: 0.65rem; margin-top: 0.2rem; }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1rem 2rem;
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--faint);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    footer a { color: var(--muted); }
+    footer a:hover { color: var(--text); }
+    #last-updated { color: var(--muted); }
   </style>
 </head>
 <body>
@@ -82,7 +261,10 @@
     <h1>Bioregional Knowledge Commons</h1>
   </div>
   <div class="header-right">
-    <span><span class="live-dot"></span>Live data</span>
+    <div class="live-indicator">
+      <span class="live-dot"></span>
+      <span>Live data</span>
+    </div>
     <span id="last-updated">Loading...</span>
   </div>
 </header>
@@ -132,7 +314,7 @@
       <span class="card-source">EPA AirNow</span>
     </div>
     <div class="card-body" id="air-body">
-      <span class="pending">AQI integration active — data populating on next cron cycle. <a href="https://www.airnowapi.org">EPA AirNow</a></span>
+      <span class="pending">AQI integration active — data populating on next cron cycle.</span>
     </div>
   </div>
 
@@ -154,12 +336,12 @@
       <span class="card-source">v1.0</span>
     </div>
     <div class="card-body">
-      <p style="font-size:0.75rem;color:#94a3b8;line-height:1.6;margin-bottom:0.75rem;">
+      <p class="about-text">
         A queryable knowledge commons for the Colorado River Basin. Open ecological data from five public sources, updated twice daily, structured for human and machine consumption.
       </p>
-      <p style="font-size:0.75rem;color:#94a3b8;line-height:1.6;">
-        Built as part of the <a href="https://co-op.us/app/workcraft" style="color:#8bbfff;">Bioregional Workcraft</a> initiative — the sensing layer that makes swarm coordination possible.
-        <a href="https://github.com/nou-techne/bioregional-knowledge-commons" style="color:#8bbfff;">GitHub →</a>
+      <p class="about-text">
+        Built as part of the <a href="https://co-op.us/app/workcraft">Bioregional Workcraft</a> initiative — the sensing layer that makes swarm coordination possible.
+        <a href="https://github.com/nou-techne/bioregional-knowledge-commons">GitHub →</a>
       </p>
     </div>
   </div>
@@ -169,23 +351,23 @@
     <div class="query-title">Query API — Machine-Readable Endpoints</div>
     <div class="query-endpoints">
       <div class="endpoint">
-        <a href="/data/commons.json">data/commons.json</a>
+        <a href="./data/commons.json">data/commons.json</a>
         <div class="endpoint-desc">Full commons — all sources</div>
       </div>
       <div class="endpoint">
-        <a href="/api/water.json">api/water.json</a>
+        <a href="./api/water.json">api/water.json</a>
         <div class="endpoint-desc">Streams + snowpack + reservoirs</div>
       </div>
       <div class="endpoint">
-        <a href="/api/air.json">api/air.json</a>
+        <a href="./api/air.json">api/air.json</a>
         <div class="endpoint-desc">Air quality index by location</div>
       </div>
       <div class="endpoint">
-        <a href="/api/climate.json">api/climate.json</a>
+        <a href="./api/climate.json">api/climate.json</a>
         <div class="endpoint-desc">Weather forecasts by location</div>
       </div>
       <div class="endpoint">
-        <a href="/api/query.json">api/query.json</a>
+        <a href="./api/query.json">api/query.json</a>
         <div class="endpoint-desc">Query index + source status</div>
       </div>
     </div>
@@ -203,7 +385,7 @@
 <script>
 async function load() {
   try {
-    const res = await fetch('/data/commons.json')
+    const res = await fetch('./data/commons.json')
     const d = await res.json()
 
     // Last updated
@@ -224,12 +406,15 @@ async function load() {
     }
     const upperCO = basins.find(b => b.basin === 'Upper Colorado')
     if (upperCO) {
-      const pct = Math.round(upperCO.avg_swe_in)
-      signals.push({ label: 'Upper CO Snowpack', value: upperCO.avg_swe_in + '" SWE', cls: pct < 6 ? 'dot-alert' : 'dot-normal' })
+      signals.push({ label: 'Upper CO Snowpack', value: upperCO.avg_swe_in + '" SWE', cls: upperCO.avg_swe_in < 6 ? 'dot-alert' : 'dot-normal' })
     }
     const powell = reservoirs.find(r => r.name?.includes('Powell'))
     if (powell?.pct_capacity) {
       signals.push({ label: 'Lake Powell', value: powell.pct_capacity + '% capacity', cls: powell.pct_capacity < 40 ? 'dot-alert' : powell.pct_capacity < 60 ? 'dot-watch' : 'dot-normal' })
+    }
+    const sanJuan = basins.find(b => b.basin === 'San Juan')
+    if (sanJuan) {
+      signals.push({ label: 'San Juan Snowpack', value: sanJuan.avg_swe_in + '" SWE', cls: 'dot-normal' })
     }
 
     const bar = document.getElementById('pulse-bar')
@@ -252,21 +437,25 @@ async function load() {
           <span class="gauge-value">${cfs ? cfs.toLocaleString() : '—'}<span class="gauge-unit">cfs</span></span>
         </div>`
       }).join('')
+    } else {
+      gaugesEl.innerHTML = '<span class="pending">Stream data refreshing</span>'
     }
 
     // Snowpack
     const snowEl = document.getElementById('snowpack-body')
     if (basins.length) {
-      const maxSwe = Math.max(...basins.map(b => b.avg_swe_in))
+      const maxSwe = Math.max(...basins.map(b => b.avg_swe_in), 15)
       snowEl.innerHTML = basins.map(b => {
-        const pct = Math.round((b.avg_swe_in / Math.max(maxSwe, 15)) * 100)
+        const pct = Math.round((b.avg_swe_in / maxSwe) * 100)
         return `<div class="basin-row">
           <span class="basin-name">${b.basin}</span>
           <div class="basin-bar-bg"><div class="basin-bar" style="width:${pct}%"></div></div>
           <span class="basin-swe">${b.avg_swe_in}"</span>
         </div>`
       }).join('')
-      snowEl.innerHTML += `<p style="font-size:0.65rem;color:#475569;margin-top:0.75rem;">${d.water.snowpack.stations?.length ?? 0} SNOTEL stations · Snow Water Equivalent (inches)</p>`
+      snowEl.innerHTML += `<p style="font-size:0.62rem;color:var(--faint);margin-top:0.75rem;font-family:var(--font-mono);">${d.water.snowpack.stations?.length ?? 0} SNOTEL stations · Snow Water Equivalent (inches)</p>`
+    } else {
+      snowEl.innerHTML = '<span class="pending">Snowpack data refreshing</span>'
     }
 
     // Reservoirs
@@ -274,11 +463,11 @@ async function load() {
     const validRes = reservoirs.filter(r => r.pct_capacity !== null)
     if (validRes.length) {
       resEl.innerHTML = validRes.map(r => `<div class="gauge-row">
-        <span class="gauge-name">${r.name?.replace('(', '').replace(')', '').substring(0,30)}</span>
+        <span class="gauge-name">${r.name?.replace(/[()]/g, '').substring(0, 30)}</span>
         <span class="gauge-value">${r.pct_capacity}<span class="gauge-unit">% capacity</span></span>
       </div>`).join('')
     } else {
-      resEl.innerHTML = '<span class="pending">Reservoir storage data refreshing via BOR API</span>'
+      resEl.innerHTML = '<span class="pending">Reservoir storage refreshing via BOR API</span>'
     }
 
     // Climate
@@ -293,14 +482,17 @@ async function load() {
               <div class="period-name">${p.name}</div>
               <div class="period-temp">${p.temperature_f}°F</div>
               ${p.precip_chance_pct ? `<div class="period-precip">${p.precip_chance_pct}% precip</div>` : ''}
-              <div class="period-desc">${p.short_forecast?.substring(0,20)}</div>
+              <div class="period-desc">${p.short_forecast?.substring(0, 22)}</div>
             </div>`).join('')}
           </div>
         </div>`).join('')
+    } else {
+      climateEl.innerHTML = '<span class="pending">Forecast data refreshing</span>'
     }
 
   } catch(err) {
     console.error('Failed to load commons data:', err)
+    document.getElementById('pulse-bar').innerHTML = '<span class="loading">Data unavailable — check back after next cron cycle</span>'
   }
 }
 
